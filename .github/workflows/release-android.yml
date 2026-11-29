@@ -42,6 +42,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Block release on any known dependency vulnerability
+        run: npm audit --audit-level=low
+
       - name: Validate lesson content
         run: npm run validate:courses
       - name: Validate exercise bank
