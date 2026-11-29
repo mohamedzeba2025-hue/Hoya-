@@ -17,6 +17,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/security-audit.yml"
+      - ".github/workflows/release-android.yml"
 
 permissions:
   contents: read
