@@ -25,6 +25,7 @@ on:
       - "capacitor.config.json"
       - "index.html"
       - ".github/workflows/ci.yml"
+      - ".github/workflows/release-android.yml"
 
 permissions:
   contents: read
