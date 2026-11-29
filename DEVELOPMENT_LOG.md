@@ -89,3 +89,13 @@
 - Android artifact: [Hoya-APK from run #46251750992](https://github.com/mohamedzeba2025-hue/Hoya-/actions/runs/46251750992). Separate bootstrap verification run #46251751005 also completed successfully; it regenerated/checked the lockfile and passed the Android debug build.
 - No signed release APK/AAB or physical-device test was performed. Capacitor 8 raises the Android minimum to API 24; validate the intended device range and run an actual device test before public distribution.
 - PR #1 and PR #2 remain separate and were not merged as part of this dependency update. Account/cloud-sync integration remains a distinct task.
+
+## 2026-11-29 (release security gate)
+- Inspected `main` at `0b3fcd4`, verified post-migration Web CI #50, Android Debug #84 and dependency audit #3 all succeeded. The audit job log explicitly reported 0 critical, 0 high, 0 moderate and 0 low vulnerabilities; Android Debug completed Capacitor sync, Gradle `assembleDebug` and APK artifact upload (3,849,695 bytes).
+- Added an explicit `npm audit --audit-level=low` gate to the signed Android release workflow, so even low-severity advisories block signed APK/AAB publication. Commit: `56477bf`.
+- Tightened the recurring dependency audit to fail for any reported low-or-higher vulnerability, and made both the security audit and Web CI workflows run when the Android release workflow changes. Commits: `75b6695`, `1a78567`, `4e2d840`.
+- Verification after workflow changes: Web CI #51 passed `npm ci`, all course/exercise/progress/storage checks and Vite 6.4.6 production build (1.11s); security audit #5 passed with zero vulnerabilities. GitHub accepted and executed the updated workflows.
+- Android Debug #84 was successful on the same application/dependency commit immediately before the workflow-only changes; no application source or dependency files changed afterward.
+- Signed release workflow was not dispatched because this connector cannot invoke workflow_dispatch. Keystore secret presence and signed APK/AAB output remain unverified. No physical-device test was performed.
+- PR #1 and PR #2 remain open and non-mergeable; neither was modified or merged.
+- Next: inspect and safely reconcile Supabase/auth PRs against the current main; separately validate signed APK/AAB when the owner-configured signing secrets are available.
