@@ -28,6 +28,49 @@ function requireUserId(userId) {
   }
 }
 
+function isPlainRecord(value) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+
+// Keep the account-progress query contract independently testable without credentials
+// or a live Supabase project.
+export function createAccountProgressApi(client) {
+  function requireClient() {
+    if (!client || typeof client.from !== 'function') {
+      throw new Error('Supabase is not configured.');
+    }
+    return client;
+  }
+
+  return {
+    async loadAccountProgress(userId) {
+      requireUserId(userId);
+      return requireClient()
+        .from(ACCOUNT_PROGRESS_TABLE)
+        .select('progress, updated_at')
+        .eq('user_id', userId)
+        .maybeSingle();
+    },
+
+    async saveAccountProgress(userId, progress) {
+      requireUserId(userId);
+      if (!isPlainRecord(progress)) {
+        throw new TypeError('Account progress must be a plain object.');
+      }
+      return requireClient()
+        .from(ACCOUNT_PROGRESS_TABLE)
+        .upsert(
+          { user_id: userId, progress, updated_at: new Date().toISOString() },
+          { onConflict: 'user_id' },
+        );
+    },
+  };
+}
+
+const accountProgressApi = createAccountProgressApi(supabase);
+
 export async function signUpWithEmail(email, password) {
   return requireSupabase().auth.signUp({ email: email.trim(), password });
 }
@@ -66,23 +109,9 @@ export function onAuthStateChange(callback) {
 }
 
 export async function loadAccountProgress(userId) {
-  requireUserId(userId);
-  return requireSupabase()
-    .from(ACCOUNT_PROGRESS_TABLE)
-    .select('progress, updated_at')
-    .eq('user_id', userId)
-    .maybeSingle();
+  return accountProgressApi.loadAccountProgress(userId);
 }
 
 export async function saveAccountProgress(userId, progress) {
-  requireUserId(userId);
-  if (progress === null || typeof progress !== 'object' || Array.isArray(progress)) {
-    throw new TypeError('Account progress must be a plain object.');
-  }
-  return requireSupabase()
-    .from(ACCOUNT_PROGRESS_TABLE)
-    .upsert(
-      { user_id: userId, progress, updated_at: new Date().toISOString() },
-      { onConflict: 'user_id' },
-    );
+  return accountProgressApi.saveAccountProgress(userId, progress);
 }
