@@ -111,3 +111,11 @@
 - Latest pre-change checks: Web CI #46263423847 and dependency audit #46263405279 succeeded; Android Debug #46251750992 succeeded on the application/dependency commit. Later commits were workflow/documentation-only. New Web/Android checks will run against this change.
 - Supabase security advisor currently reports leaked-password protection disabled; performance advisor reports 7 tables with multiple permissive policies and 9 unused indexes. No live database DDL or policy changes were made in this run.
 - PR #1 (4 commits ahead, 56 behind) and PR #2 (24 ahead, 56 behind) remain divergent and were not merged. No signed Android release or physical-device test was performed.
+
+
+## 2026-11-30 (Supabase client verification results)
+- Initial Web CI #46410519928 and Android Debug #46410519839 exposed a test-only mistake: the new test used synchronous `assert.throws` for async functions. The application code and earlier checks passed; the test was corrected to use `await assert.rejects`. Fix commit: [16169b9](https://github.com/mohamedzeba2025-hue/Hoya-/commit/16169b9e0ec169f2bec0c3ce9dbc8738859e9e18).
+- Final Web CI #46410601532 passed dependency installation, course and exercise validation, progress/storage/Supabase client tests and Vite production build.
+- Final Android Debug #46410601472 passed all validators/tests, Vite build, Capacitor add/sync, Java 21 setup, Gradle `assembleDebug` and APK artifact upload. Artifact size: 3,849,698 bytes.
+- Dependency audit #46410520082 passed. The final source head is `16169b9e`; the preceding commit `8ddce27` contains the main migration/client changes, while `16169b9` fixes only the async regression test.
+- No live Supabase DDL was run. The account snapshot client helpers are now schema-correct, but the login UI and safe multi-account progress hydration/merge are still not integrated into `src/main.jsx`. No Supabase end-to-end account sync, signed APK/AAB release or physical-device test was performed.
