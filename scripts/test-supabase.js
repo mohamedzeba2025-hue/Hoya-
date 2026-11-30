@@ -9,10 +9,10 @@ import {
 } from "../src/lib/supabase.js";
 
 assert.equal(ACCOUNT_PROGRESS_TABLE, "hoya_account_progress_snapshots");
-assert.throws(() => loadAccountProgress(""), /authenticated user ID/);
-assert.throws(() => saveAccountProgress("", {}), /authenticated user ID/);
-assert.throws(() => saveAccountProgress("user-id", []), /plain object/);
-assert.throws(() => saveAccountProgress("user-id", null), /plain object/);
+await assert.rejects(() => loadAccountProgress(""), /authenticated user ID/);
+await assert.rejects(() => saveAccountProgress("", {}), /authenticated user ID/);
+await assert.rejects(() => saveAccountProgress("user-id", []), /plain object/);
+await assert.rejects(() => saveAccountProgress("user-id", null), /plain object/);
 
 if (!supabaseConfigured) {
   const session = await getCurrentSession();
