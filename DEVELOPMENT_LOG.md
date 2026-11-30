@@ -99,3 +99,15 @@
 - Signed release workflow was not dispatched because this connector cannot invoke workflow_dispatch. Keystore secret presence and signed APK/AAB output remain unverified. No physical-device test was performed.
 - PR #1 and PR #2 remain open and non-mergeable; neither was modified or merged.
 - Next: inspect and safely reconcile Supabase/auth PRs against the current main; separately validate signed APK/AAB when the owner-configured signing secrets are available.
+
+
+## 2026-11-30 (Supabase progress table and migration alignment)
+- Re-inspected `main` at `98576c1`, recent Web CI, dependency audit, Android Debug run, open PRs and the connected Supabase project before editing.
+- Confirmed the live database has 13 public tables with RLS enabled. `public.hoya_user_progress` is a per-lesson table (no `progress` JSON column and no unique constraint on `user_id` alone); account snapshots belong in `public.hoya_account_progress_snapshots`, keyed by `user_id` with a `progress` JSONB column and own-user RLS policies.
+- Fixed `src/lib/supabase.js` to use the actual account snapshot table, validate user IDs and progress payloads, and expose session, auth-state, password-reset and password-update helpers for the upcoming account UI. The frontend still uses local progress only; full account UI/synchronization is not yet integrated.
+- Added a Node regression test for the snapshot table mapping, input validation and no-configuration fallback; wired it into Web CI, Android Debug and signed Android Release checks.
+- Restored the four exact migration scripts recorded in `supabase_migrations.schema_migrations`: initial Hoya learning tables, auth hardening, account progress snapshots and foreign-key indexes. Removed the old unrecorded `001_hoya_user_progress.sql`, which described an incompatible table shape and was absent from the live migration history.
+- Important remaining deployment gap: live `profiles`, `courses`, `lessons`, `enrollments` and `lesson_progress` tables exist outside those four recorded migration scripts. The auth-hardening migration references them. A complete clean-project baseline must be reconstructed before claiming a fresh Supabase project can be provisioned from repository migrations alone.
+- Latest pre-change checks: Web CI #46263423847 and dependency audit #46263405279 succeeded; Android Debug #46251750992 succeeded on the application/dependency commit. Later commits were workflow/documentation-only. New Web/Android checks will run against this change.
+- Supabase security advisor currently reports leaked-password protection disabled; performance advisor reports 7 tables with multiple permissive policies and 9 unused indexes. No live database DDL or policy changes were made in this run.
+- PR #1 (4 commits ahead, 56 behind) and PR #2 (24 ahead, 56 behind) remain divergent and were not merged. No signed Android release or physical-device test was performed.

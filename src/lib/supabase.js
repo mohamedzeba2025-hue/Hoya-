@@ -1,8 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const env = import.meta.env ?? {};
+const supabaseUrl = env.VITE_SUPABASE_URL;
+const supabasePublishableKey = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
+export const ACCOUNT_PROGRESS_TABLE = 'hoya_account_progress_snapshots';
 export const supabaseConfigured = Boolean(supabaseUrl && supabasePublishableKey);
 
 export const supabase = supabaseConfigured
@@ -15,33 +17,72 @@ export const supabase = supabaseConfigured
     })
   : null;
 
-export async function signUpWithEmail(email, password) {
+function requireSupabase() {
   if (!supabase) throw new Error('Supabase is not configured.');
-  return supabase.auth.signUp({ email, password });
+  return supabase;
+}
+
+function requireUserId(userId) {
+  if (typeof userId !== 'string' || !userId.trim()) {
+    throw new TypeError('A valid authenticated user ID is required.');
+  }
+}
+
+export async function signUpWithEmail(email, password) {
+  return requireSupabase().auth.signUp({ email: email.trim(), password });
 }
 
 export async function signInWithEmail(email, password) {
-  if (!supabase) throw new Error('Supabase is not configured.');
-  return supabase.auth.signInWithPassword({ email, password });
+  return requireSupabase().auth.signInWithPassword({ email: email.trim(), password });
 }
 
 export async function signOut() {
-  if (!supabase) throw new Error('Supabase is not configured.');
-  return supabase.auth.signOut();
+  return requireSupabase().auth.signOut();
+}
+
+export async function sendPasswordReset(email) {
+  const client = requireSupabase();
+  const options = typeof window !== 'undefined'
+    ? { redirectTo: window.location.origin }
+    : undefined;
+  return client.auth.resetPasswordForEmail(email.trim(), options);
+}
+
+export async function updatePassword(password) {
+  return requireSupabase().auth.updateUser({ password });
+}
+
+export async function getCurrentSession() {
+  if (!supabase) return { data: { session: null }, error: null };
+  return supabase.auth.getSession();
+}
+
+export function onAuthStateChange(callback) {
+  if (typeof callback !== 'function') {
+    throw new TypeError('An authentication callback is required.');
+  }
+  if (!supabase) return { data: { subscription: { unsubscribe() {} } } };
+  return supabase.auth.onAuthStateChange(callback);
 }
 
 export async function loadAccountProgress(userId) {
-  if (!supabase) throw new Error('Supabase is not configured.');
-  return supabase
-    .from('hoya_user_progress')
+  requireUserId(userId);
+  return requireSupabase()
+    .from(ACCOUNT_PROGRESS_TABLE)
     .select('progress, updated_at')
     .eq('user_id', userId)
     .maybeSingle();
 }
 
 export async function saveAccountProgress(userId, progress) {
-  if (!supabase) throw new Error('Supabase is not configured.');
-  return supabase
-    .from('hoya_user_progress')
-    .upsert({ user_id: userId, progress, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  requireUserId(userId);
+  if (progress === null || typeof progress !== 'object' || Array.isArray(progress)) {
+    throw new TypeError('Account progress must be a plain object.');
+  }
+  return requireSupabase()
+    .from(ACCOUNT_PROGRESS_TABLE)
+    .upsert(
+      { user_id: userId, progress, updated_at: new Date().toISOString() },
+      { onConflict: 'user_id' },
+    );
 }

@@ -53,6 +53,8 @@ jobs:
         run: npm run test:progress
       - name: Test persisted-state validation
         run: npm run test:storage
+      - name: Test Supabase account-progress client
+        run: npm run test:supabase
 
       - name: Build web app
         run: npm run build
