@@ -76,3 +76,12 @@
 @keyframes progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.exercise-page *{animation:none!important;transition:none!important}}
 @media(max-width:360px){.result-actions{grid-template-columns:1fr}.result-actions .gold{min-height:43px}}
+
+/* Phase 3 — écoute de la prononciation avec la synthèse vocale du téléphone */
+.speak-button{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #d9c48a;border-radius:10px;background:#fff8e8;color:#8b6a21;padding:0;transition:background .18s ease,transform .18s ease}
+.speak-button svg{width:17px;height:17px}
+.speak-button:active{transform:scale(.94)}
+.dialogue .speak-button{align-self:center;margin-left:auto}
+.app:has(.banner) .speak-button{background:#1c3b60;border-color:#49658a;color:#f2cf75}
+.app:has(.banner) .speak-button:focus-visible{outline:2px solid #f2cf75;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.speak-button{transition:none}}
