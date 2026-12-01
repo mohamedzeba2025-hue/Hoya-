@@ -132,6 +132,7 @@ export function createAccountProgressApi(client) {
 
   return {
     async loadAccountProgress(userId) {
+      requireUserId(userId);
       const activeClient = await requireActiveUser(requireClient(), userId);
       const result = await activeClient
         .from(ACCOUNT_PROGRESS_TABLE)
