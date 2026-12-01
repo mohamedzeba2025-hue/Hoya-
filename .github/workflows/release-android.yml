@@ -55,6 +55,8 @@ jobs:
         run: npm run test:storage
       - name: Test Supabase account-progress client
         run: npm run test:supabase
+      - name: Test per-account local progress cache
+        run: npm run test:account-storage
 
       - name: Build web app
         run: npm run build
@@ -104,8 +106,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
+          gh release create "$GITHUB_REF_NAME" \
             android/app/build/outputs/apk/release/app-release.apk \
             android/app/build/outputs/bundle/release/app-release.aab \
-            --title "Hoya ${GITHUB_REF_NAME}" \
+            --title "Hoya $GITHUB_REF_NAME" \
             --notes "Signed Android release. APK for direct installation; AAB for Google Play submission."
