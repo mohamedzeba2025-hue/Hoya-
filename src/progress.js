@@ -60,3 +60,63 @@ export function recordActivityDay(activityDays, dayKey) {
 
   return [...normalizedDays, dayKey].sort().slice(-365);
 }
+
+
+const reviewIntervals = [1, 3, 7, 14, 30];
+const reviewLanguages = ["en", "es", "it"];
+const localDateKey = date => {
+  const value = new Date(date);
+  return value.getFullYear() + "-" + String(value.getMonth() + 1).padStart(2, "0") + "-" + String(value.getDate()).padStart(2, "0");
+};
+const addDays = (dayKey, days) => {
+  const [year, month, day] = dayKey.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  date.setDate(date.getDate() + days);
+  return localDateKey(date);
+};
+
+export function enqueueReviewItem(queue, item, today = localDateKey(new Date())) {
+  const current = Array.isArray(queue) ? queue : [];
+  if (!item || !reviewLanguages.includes(item.language) ||
+      typeof item.question !== "string" || !item.question.trim() ||
+      !Array.isArray(item.options) || item.options.length < 2 ||
+      !item.options.every(option => typeof option === "string") ||
+      !Number.isInteger(item.correct) || item.correct < 0 || item.correct >= item.options.length) {
+    return current;
+  }
+
+  const id = item.language + ":" + item.question.trim().toLowerCase();
+  const existing = current.find(entry => entry.id === id);
+  const next = {
+    id,
+    language: item.language,
+    question: item.question.trim(),
+    options: item.options.slice(0, 6),
+    correct: item.correct,
+    explanation: typeof item.explanation === "string" ? item.explanation.slice(0, 500) : "",
+    source: typeof item.source === "string" ? item.source.slice(0, 80) : "Exercice",
+    dueAt: today,
+    intervalDays: 0,
+    reviewCount: existing ? existing.reviewCount : 0,
+  };
+  return [...current.filter(entry => entry.id !== id), next].slice(-200);
+}
+
+export function gradeReviewItem(queue, id, correct, today = localDateKey(new Date())) {
+  if (!Array.isArray(queue)) return [];
+  return queue.map(item => {
+    if (item.id !== id) return item;
+    if (!correct) return { ...item, dueAt: addDays(today, 1), intervalDays: 0 };
+    const reviewCount = Math.min(100, (Number.isInteger(item.reviewCount) ? item.reviewCount : 0) + 1);
+    const intervalDays = reviewIntervals[Math.min(reviewCount - 1, reviewIntervals.length - 1)];
+    return { ...item, reviewCount, intervalDays, dueAt: addDays(today, intervalDays) };
+  });
+}
+
+export function getDueReviewItems(queue, today = localDateKey(new Date())) {
+  if (!Array.isArray(queue)) return [];
+  return queue
+    .filter(item => item && typeof item.dueAt === "string" && item.dueAt <= today)
+    .sort((a, b) => a.dueAt.localeCompare(b.dueAt))
+    .slice(0, 30);
+}
