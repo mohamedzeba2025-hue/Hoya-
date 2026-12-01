@@ -1,0 +1,79 @@
+[1mdiff --cc .github/workflows/ci.yml[m
+[1mindex 3b7423f,3e2309e..0000000[m
+[1m--- a/.github/workflows/ci.yml[m
+[1m+++ b/.github/workflows/ci.yml[m
+[36m@@@ -24,8 -22,7 +22,12 @@@[m [mon[m
+        - "package-lock.json"[m
+        - "capacitor.config.json"[m
+        - "index.html"[m
+[32m++<<<<<<< HEAD[m
+[32m +      - ".github/workflows/ci.yml"[m
+[32m +      - ".github/workflows/release-android.yml"[m
+[32m++=======[m
+[32m+       - ".github/workflows/**"[m
+[32m++>>>>>>> 5112c2d (Prepare Hoya Android release build)[m
+  [m
+  permissions:[m
+    contents: read[m
+[36m@@@ -34,19 -31,24 +36,38 @@@[m [mjobs[m
+    web:[m
+      runs-on: ubuntu-latest[m
+      steps:[m
+[32m++<<<<<<< HEAD[m
+[32m +      - uses: actions/checkout@v7[m
+[32m +      - uses: actions/setup-node@v7[m
+[32m++=======[m
+[32m+       - uses: actions/checkout@v4[m
+[32m+ [m
+[32m+       - uses: actions/setup-node@v4[m
+[32m++>>>>>>> 5112c2d (Prepare Hoya Android release build)[m
+          with:[m
+            node-version: 22[m
+[32m+           cache: npm[m
+[32m+ [m
+        - name: Install dependencies[m
+[32m++<<<<<<< HEAD[m
+[32m +        run: npm ci --no-audit --no-fund[m
+[32m++=======[m
+[32m+         run: npm ci[m
+[32m+ [m
+[32m++>>>>>>> 5112c2d (Prepare Hoya Android release build)[m
+        - name: Validate lesson content[m
+          run: npm run validate:courses[m
+[32m+ [m
+        - name: Validate exercise bank[m
+          run: npm run validate:exercises[m
+[32m+ [m
+        - name: Test progress rewards[m
+          run: npm run test:progress[m
+[32m++<<<<<<< HEAD[m
+[32m +      - name: Test persisted-state validation[m
+[32m +        run: npm run test:storage[m
+[32m++=======[m
+[32m+ [m
+[32m++>>>>>>> 5112c2d (Prepare Hoya Android release build)[m
+        - name: Build web app[m
+          run: npm run build[m
+[1mdiff --cc package.json[m
+[1mindex ea11279,8286c16..0000000[m
+[1m--- a/package.json[m
+[1m+++ b/package.json[m
+[36m@@@ -22,10 -21,10 +22,18 @@@[m
+      "@supabase/supabase-js": "2.119.2"[m
+    },[m
+    "devDependencies": {[m
+[32m++<<<<<<< HEAD[m
+[32m +    "vite": "6.4.6",[m
+[32m +    "@capacitor/cli": "8.6.3"[m
+[32m +  },[m
+[32m +  "engines": {[m
+[32m +    "node": ">=22.0.0"[m
+[32m++=======[m
+[32m+     "vite": "6.0.5",[m
+[32m+     "@capacitor/cli": "^6.2.0"[m
+[32m+   },[m
+[32m+   "allowScripts": {[m
+[32m+     "esbuild@0.24.0": true[m
+[32m++>>>>>>> 5112c2d (Prepare Hoya Android release build)[m
+    }[m
+  }[m
