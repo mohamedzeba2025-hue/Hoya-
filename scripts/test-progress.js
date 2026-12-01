@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { isValidDateKey } from "../src/date.js";
-import { awardExerciseXP, awardLessonXP, recordActivityDay } from "../src/progress.js";
+import { awardExerciseXP, awardLessonXP, recordActivityDay, enqueueReviewItem, gradeReviewItem, getDueReviewItems } from "../src/progress.js";
 import { isValidLessonKey } from "../src/course-rules.js";
 
 const firstLesson = awardLessonXP({
@@ -120,5 +120,30 @@ const nextActivity = recordActivityDay(previous365Days, "2026-11-26");
 assert.equal(nextActivity.length, 365);
 assert.equal(nextActivity.at(-1), "2026-11-26");
 assert.equal(nextActivity.includes(previous365Days[0]), false);
+
+
+const firstReview = enqueueReviewItem([], {
+  language: "en",
+  question: "Choose the correct greeting",
+  options: ["Hello", "Goodbye"],
+  correct: 0,
+  explanation: "Hello is used to greet someone.",
+  source: "Exercise",
+}, "2026-12-01");
+assert.equal(firstReview.length, 1);
+assert.equal(getDueReviewItems(firstReview, "2026-12-01").length, 1);
+assert.equal(getDueReviewItems(firstReview, "2026-11-30").length, 0);
+
+const passedReview = gradeReviewItem(firstReview, firstReview[0].id, true, "2026-12-01");
+assert.equal(passedReview[0].reviewCount, 1);
+assert.equal(passedReview[0].intervalDays, 1);
+assert.equal(passedReview[0].dueAt, "2026-12-02");
+assert.equal(getDueReviewItems(passedReview, "2026-12-01").length, 0);
+
+const failedReview = gradeReviewItem(passedReview, firstReview[0].id, false, "2026-12-02");
+assert.equal(failedReview[0].reviewCount, 1);
+assert.equal(failedReview[0].intervalDays, 0);
+assert.equal(failedReview[0].dueAt, "2026-12-03");
+assert.equal(enqueueReviewItem([], { language: "fr", question: "bad", options: ["a", "b"], correct: 0 }, "2026-12-01").length, 0);
 
 console.log("Progress tests passed: XP idempotency, score bounds, strict calendar dates and 365-day activity history.");
