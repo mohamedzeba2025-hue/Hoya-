@@ -197,3 +197,42 @@
 .exercise-finish-summary{display:flex;justify-content:space-between;padding:12px 3px;border-top:1px solid #17477e;color:#bcd5f2;font-size:12px}
 .exercise-finish-summary b{color:#fff}
 @media(max-width:390px){.exercise-heading{gap:6px}.exercise-title-line{gap:8px}.exercise-target-icon{width:42px;height:42px}.exercise-title-line h1{font-size:22px}.exercise-title-line p{font-size:10px}.exercise-level-pill{padding:7px}.exercise-level-pill>svg:first-child{width:21px}.exercise-section-title h2{font-size:17px}.exercise-xp-note{font-size:9px;padding:6px}.exercise-quiz-card{padding:14px 12px}.exercise-quiz-card>h2{font-size:18px}}
+
+/* Refonte visuelle de la page Badges uniquement */
+.app:has(.badges-page){background:#031638;color:#f5f8ff}
+.app:has(.badges-page) main.badges-page{padding:0 0 28px;background:#031638;color:#f5f8ff;min-height:calc(100vh - 140px)}
+.badges-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px 18px 22px;background:radial-gradient(ellipse at 50% 0%,#174f94 0%,#0a2e66 48%,#061c43 100%);border-bottom:1px solid #1b5592;border-radius:0 0 27px 27px}
+.badges-hero:before,.badges-hero:after{content:"";position:absolute;width:140px;height:140px;border:1px solid #6acbff22;border-radius:50%;pointer-events:none}
+.badges-hero:before{top:-85px;left:-55px}
+.badges-hero:after{right:-70px;bottom:-100px;width:190px;height:190px}
+.badges-hero-icon{width:72px;height:72px;display:grid;place-items:center;margin-bottom:13px;border-radius:23px;background:linear-gradient(145deg,#ffe58b,#d99a26);color:#173765;box-shadow:0 0 28px #f7c65c55,0 7px 15px #00142d77}
+.badges-hero-icon svg{width:39px;height:39px;stroke-width:1.8}
+.badges-hero>small{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#8cddff}
+.badges-hero h1{font:800 27px Manrope,sans-serif;color:#fff;margin:6px 0}
+.badges-hero>p{font-size:12px;color:#c0d9f5;margin:0}
+.badges-stats{display:flex;align-items:center;justify-content:center;gap:27px;margin-top:20px;padding:12px 23px;border:1px solid #3a6eaa;border-radius:16px;background:#061f49a8;min-width:230px}
+.badges-stats>div{display:flex;flex-direction:column;gap:3px}
+.badges-stats b{font:800 21px Manrope;color:#fff}
+.badges-stats span{font-size:10px;color:#b7d5f7}
+.badges-stats>i{height:32px;width:1px;background:#4775a8}
+.badges-content{padding:21px 16px}
+.badges-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:14px}
+.badges-section-heading>div>small{font-size:9px;letter-spacing:1.2px;color:#67d5ff;font-weight:800}
+.badges-section-heading h2{font:800 19px Manrope;color:#fff;margin:4px 0 0}
+.badges-section-heading>span{padding:7px 10px;border:1px solid #225b94;border-radius:20px;background:#0a2e5b;color:#9ddaff;font-size:10px;font-weight:700;white-space:nowrap}
+.badges-page .badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.badges-page .badge{position:relative;min-width:0;min-height:157px;justify-content:center;padding:16px 10px 13px;border:1px solid #1c4d83;border-radius:18px;background:linear-gradient(145deg,#0b3269,#07244e);color:#f5f8ff;box-shadow:0 6px 17px #00132f55;gap:8px}
+.badges-page .badge.locked{opacity:.62;background:linear-gradient(145deg,#0a2853,#061d3e);border-style:dashed}
+.badges-page .badge.unlocked{opacity:1;border-color:#c99b3d;background:linear-gradient(145deg,#163d70,#0b2b55);box-shadow:0 0 0 1px #e5b84b22,0 7px 18px #00132f66}
+.badges-page .badge span{width:59px;height:59px;border-radius:18px;display:grid;place-items:center;font-size:29px;background:linear-gradient(145deg,#244d7d,#15365f);border:1px solid #3e6895}
+.badges-page .badge.unlocked span{background:linear-gradient(145deg,#ffe7a0,#d99d35);border-color:#ffdb82;box-shadow:0 0 17px #e9b84944}
+.badges-page .badge b{font:800 14px Manrope;color:#fff}
+.badges-page .badge small{font-size:10px;color:#bad1eb}
+.badges-page .badge em{font-style:normal;font-size:8px;font-weight:800;letter-spacing:1px;color:#83b9e9}
+.badges-page .badge.unlocked em{color:#ffdb83}
+.badges-note{display:flex;align-items:center;gap:11px;margin-top:16px;padding:13px;border:1px solid #1b5895;border-radius:15px;background:linear-gradient(100deg,#0b3974,#0a2b58)}
+.badges-note>span{font-size:24px}
+.badges-note>div{display:flex;flex-direction:column;gap:4px}
+.badges-note b{font-size:12px;color:#fff}
+.badges-note small{font-size:10px;line-height:1.4;color:#bad5f4}
+@media(max-width:390px){.badges-hero{padding-top:21px}.badges-content{padding:18px 13px}.badges-section-heading h2{font-size:17px}.badges-page .badge{min-height:148px;padding:13px 8px}.badges-page .badge span{width:53px;height:53px;font-size:26px}}
