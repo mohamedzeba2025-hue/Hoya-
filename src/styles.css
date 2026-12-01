@@ -32,3 +32,47 @@
 .app:has(.banner) .complete{background:#123e36;color:#a9f0d2}
 .app:has(.banner) .bar{background:#2a405e}
 .app:has(.banner) .bar span{background:#f2c95d}
+
+/* Phase 2 — écran de résultat et animations légères des exercices */
+.exercise-page .exercise-card{overflow:hidden}
+.exercise-page .exercise-progress-label{display:flex;justify-content:space-between;align-items:center;margin:8px 0 7px;color:#8fa3bf;font-size:11px}
+.exercise-page .exercise-progress-label b{color:#eacb75;font-size:12px}
+.exercise-page .bar span{transition:width .35s ease}
+.exercise-page .exercise-question{display:flex;align-items:flex-start;gap:11px;margin:20px 0 12px}
+.exercise-page .exercise-question h2{margin:0;line-height:1.35}
+.exercise-page .question-number{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;background:#1d3c61;color:#f1cf73;font-weight:800;font-size:12px}
+.exercise-page .exercise-option{transition:background .2s ease,border-color .2s ease,transform .15s ease}
+.exercise-page .exercise-option:active{transform:scale(.99)}
+.exercise-page .exercise-next{margin-top:16px}
+.exercise-result{text-align:center;animation:result-enter .42s ease both}
+.result-trophy{width:66px;height:66px;display:grid;place-items:center;margin:12px auto 13px;border-radius:22px;background:linear-gradient(145deg,#284d79,#142b4b);color:#f4d27c;box-shadow:0 8px 24px #0003}
+.result-trophy svg{width:31px;height:31px}
+.exercise-result>h2{color:#f5f7ff;margin:0 0 5px}
+.result-subtitle{color:#9eb1ca!important;font-size:12px}
+.result-score{display:flex;flex-direction:column;gap:2px;margin:18px auto 12px}
+.result-score b{font-size:36px;line-height:1.1;color:#f3d17b}
+.result-score span{font-size:11px;color:#a9bad0}
+.result-progress{height:9px;border-radius:20px;background:#263e5c;overflow:hidden;margin:0 4px 16px}
+.result-progress span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#d8ad4c,#ffe49a);animation:progress-fill .65s ease both}
+.result-rewards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 19px}
+.result-rewards>div{display:flex;flex-direction:column;gap:5px;padding:12px 8px;border:1px solid #2b4565;border-radius:13px;background:#142b49}
+.result-rewards small{font-size:10px;color:#9eb2cc}
+.result-rewards b{font-size:16px;color:#f4d27c}
+.answer-review{text-align:left;margin:0 0 17px}
+.answer-review h3{font-size:14px;color:#f2f5fc;margin:0 0 10px}
+.all-correct{padding:13px;border-radius:12px;background:#123e36;color:#a9f0d2!important;font-size:12px}
+.review-item{display:flex;flex-direction:column;gap:5px;margin:8px 0;padding:12px;border:1px solid #3b3d56;border-radius:13px;background:#182944}
+.review-item>small{font-size:9px;letter-spacing:.7px;color:#9fb4cf}
+.review-item>b{font-size:12px;line-height:1.4;color:#f1f5fd}
+.review-item p{margin:0;font-size:11px;line-height:1.45}
+.review-item .your-answer{color:#ffb7c0}
+.review-item .correct-answer{color:#9ce8c8;font-weight:700}
+.review-item .review-explanation{padding-top:5px;border-top:1px solid #30445e;color:#b6c7dc}
+.result-actions{display:grid;grid-template-columns:.9fr 1.1fr;gap:9px;align-items:stretch}
+.result-actions .gold{margin:0;display:flex;align-items:center;justify-content:center;gap:5px}
+.result-actions .gold svg{width:17px}
+.secondary-action{border:1px solid #385273;border-radius:12px;background:#172f4f;color:#eaf2ff;font-size:12px;font-weight:800;padding:12px 8px}
+@keyframes result-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes progress-fill{from{width:0}to{width:var(--result-width,100%)}}
+@media(prefers-reduced-motion:reduce){.exercise-page *{animation:none!important;transition:none!important}}
+@media(max-width:360px){.result-actions{grid-template-columns:1fr}.result-actions .gold{min-height:43px}}
