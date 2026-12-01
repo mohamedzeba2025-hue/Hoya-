@@ -65,6 +65,38 @@ function sanitizeStoredValue(key, value, fallback) {
     );
   }
 
+  if (key === "hoya_review_queue") {
+    if (!Array.isArray(value)) return fallback;
+    const valid = value.filter(item =>
+      isRecord(item) &&
+      typeof item.id === "string" && item.id.length <= 300 &&
+      languages.has(item.language) &&
+      typeof item.question === "string" && item.question.trim().length > 0 &&
+      Array.isArray(item.options) && item.options.length >= 2 && item.options.length <= 6 &&
+      item.options.every(option => typeof option === "string" && option.length <= 300) &&
+      Number.isInteger(item.correct) && item.correct >= 0 && item.correct < item.options.length &&
+      (item.explanation === undefined || typeof item.explanation === "string") &&
+      (item.source === undefined || typeof item.source === "string") &&
+      isValidDateKey(item.dueAt)
+    );
+    const unique = new Map();
+    for (const item of valid) {
+      unique.set(item.id, {
+        id: item.id,
+        language: item.language,
+        question: item.question.slice(0, 500),
+        options: item.options.map(option => option.slice(0, 300)),
+        correct: item.correct,
+        explanation: typeof item.explanation === "string" ? item.explanation.slice(0, 500) : "",
+        source: typeof item.source === "string" ? item.source.slice(0, 80) : "Exercice",
+        dueAt: item.dueAt,
+        intervalDays: boundedInteger(item.intervalDays, 0, 365, 0),
+        reviewCount: boundedInteger(item.reviewCount, 0, 100, 0),
+      });
+    }
+    return [...unique.values()].slice(-200);
+  }
+
   if (key === "hoya_activity_days") {
     if (!Array.isArray(value)) return fallback;
     return [...new Set(value.filter(day => isValidDateKey(day)))].sort().slice(-365);
