@@ -79,6 +79,20 @@ assert.deepEqual(readStored("hoya_exercise_progress", {}, new MemoryStorage({
   en: { questionIndex: 1, score: 1, answer: null, validated: false, finished: false },
 });
 
+
+const reviewQueue = readStored("hoya_review_queue", [], new MemoryStorage({
+  hoya_review_queue: JSON.stringify([
+    { id: "en:hello", language: "en", question: "Hello?", options: ["Hello", "Bye"], correct: 0, dueAt: "2026-12-01", intervalDays: 1, reviewCount: 1 },
+    { id: "fr:bonjour", language: "fr", question: "Bonjour?", options: ["Bonjour", "Bye"], correct: 0, dueAt: "2026-12-01" },
+    { id: "es:broken", language: "es", question: "Broken?", options: ["Uno", "Dos"], correct: 5, dueAt: "2026-12-01" },
+    { id: "it:invalid-date", language: "it", question: "Date?", options: ["Uno", "Due"], correct: 0, dueAt: "2026-02-30" },
+  ]),
+}));
+assert.deepEqual(reviewQueue, [{
+  id: "en:hello", language: "en", question: "Hello?", options: ["Hello", "Bye"], correct: 0,
+  explanation: "", source: "Exercice", dueAt: "2026-12-01", intervalDays: 1, reviewCount: 1,
+}]);
+
 const awarded = readStored("hoya_exercise_xp_awarded", {}, new MemoryStorage({
   hoya_exercise_xp_awarded: JSON.stringify({ en: true, es: false, it: true, fr: true }),
 }));
