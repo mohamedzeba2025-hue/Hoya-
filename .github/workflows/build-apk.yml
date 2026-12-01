@@ -38,6 +38,8 @@ jobs:
         run: npm run test:storage
       - name: Test Supabase account-progress client
         run: npm run test:supabase
+      - name: Test per-account local progress cache
+        run: npm run test:account-storage
       - name: Build web app
         run: npm run build
       - name: Add Android platform
