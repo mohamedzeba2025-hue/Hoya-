@@ -12,7 +12,8 @@
     "validate:exercises": "node scripts/validate-exercises.js",
     "test:progress": "node scripts/test-progress.js",
     "test:storage": "node scripts/test-storage.js",
-    "test:supabase": "node scripts/test-supabase.js"
+    "test:supabase": "node scripts/test-supabase.js",
+    "test:account-storage": "node scripts/test-account-storage.js"
   },
   "dependencies": {
     "lucide-react": "0.468.0",
