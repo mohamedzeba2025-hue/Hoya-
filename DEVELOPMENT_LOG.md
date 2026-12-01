@@ -127,7 +127,7 @@
 - Expanded scripts/test-supabase.js to cover two distinct user IDs, mismatched-session rejection before any database query, unauthenticated access, auth verification errors, and malformed snapshot normalization.
 - First Web CI #56 and Android Debug #89 failed in the new test because empty user IDs were checked after the unconfigured-client guard. Corrected validation order in commit 75b26bb.
 - Web CI #58 on 75b26bb passed: course/exercise validators, progress/storage tests, Supabase account-client tests, and Vite production build.
-- Android Debug #91 on 75b26bb: all validators/tests, Vite build, Capacitor add/sync, and Java 21 setup passed; Gradle assembleDebug was still running at the time of this log update. APK generation/upload is not yet confirmed.
+- Android Debug #91 on 75b26bb completed successfully: all validators/tests, Vite build, Capacitor add/sync, Java 21 setup, Gradle assembleDebug and APK artifact upload passed. Artifact size: 3,849,702 bytes; SHA-256: b30c2f6bf00cb9ae343e74fad0bc42caf5fd0109399ee6f7e366f1f8c628449c.
 - No Supabase database DDL was run. This is client-side defense in depth; RLS remains the authoritative data boundary. The account UI and full sync lifecycle are still not integrated in src/main.jsx.
 - No local build or physical-device test was performed. No signed Android release APK/AAB was produced.
 - Next: integrate authentication with user-scoped local caches and explicit guest-progress import. Never merge guest/global progress into an existing account automatically; preserve per-user isolation across sign-in/sign-out.
