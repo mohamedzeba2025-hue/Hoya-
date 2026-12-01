@@ -135,7 +135,7 @@ const styles = `
 
 function Welcome({ onStart }) {
   const [name, setName] = useState("");
-  const cleanName = name.trim().replace(/\\s+/g, " ").slice(0, 40);
+  const cleanName = name.trim().replace(/\s+/g, " ").slice(0, 40);
 
   function handleSubmit(event) {
     event.preventDefault();
