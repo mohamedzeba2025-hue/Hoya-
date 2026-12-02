@@ -1,5 +1,17 @@
 apply plugin: 'com.android.application'
 
+// Release builds receive a monotonically increasing code from GitHub Actions.
+// Local/debug builds keep safe defaults unless explicit Gradle properties or env vars are supplied.
+def hoyaVersionCode = (project.findProperty('hoyaVersionCode') ?: System.getenv('HOYA_VERSION_CODE') ?: '1').toString().toInteger()
+def hoyaVersionName = (project.findProperty('hoyaVersionName') ?: System.getenv('HOYA_VERSION_NAME') ?: '1.0.0').toString().trim()
+
+if (hoyaVersionCode < 1 || hoyaVersionCode > 2100000000) {
+    throw new GradleException("HOYA_VERSION_CODE must be between 1 and 2100000000; received: ${hoyaVersionCode}")
+}
+if (!(hoyaVersionName ==~ /\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?/)) {
+    throw new GradleException("HOYA_VERSION_NAME must follow MAJOR.MINOR.PATCH (optional prerelease); received: ${hoyaVersionName}")
+}
+
 android {
     namespace = "com.mohamedzeba.hoya"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +19,8 @@ android {
         applicationId "com.mohamedzeba.hoya"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode hoyaVersionCode
+        versionName hoyaVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
@@ -19,6 +31,12 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+    }
+}
+
+tasks.register('verifyHoyaReleaseVersion') {
+    doLast {
+        println("Hoya Android version: ${android.defaultConfig.versionName} (${android.defaultConfig.versionCode})")
     }
 }
 
