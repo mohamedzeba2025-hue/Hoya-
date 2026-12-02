@@ -8,7 +8,7 @@ def hoyaVersionName = (project.findProperty('hoyaVersionName') ?: System.getenv(
 if (hoyaVersionCode < 1 || hoyaVersionCode > 2100000000) {
     throw new GradleException("HOYA_VERSION_CODE must be between 1 and 2100000000; received: ${hoyaVersionCode}")
 }
-if (!(hoyaVersionName ==~ /\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?/)) {
+if (!(hoyaVersionName ==~ /\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/)) {
     throw new GradleException("HOYA_VERSION_NAME must follow MAJOR.MINOR.PATCH (optional prerelease); received: ${hoyaVersionName}")
 }
 
