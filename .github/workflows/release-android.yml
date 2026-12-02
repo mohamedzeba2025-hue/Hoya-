@@ -2,6 +2,11 @@ name: Build Hoya Android Release
 
 on:
   workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Version name for a manually dispatched signed build (for example 1.0.0)"
+        required: false
+        type: string
   push:
     tags:
       - "v*"
@@ -26,6 +31,24 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Resolve Android version
+        id: android-version
+        env:
+          REQUESTED_VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            version_name="${GITHUB_REF_NAME#v}"
+          else
+            version_name="${REQUESTED_VERSION_NAME:-0.1.0-dev.${GITHUB_RUN_NUMBER}}"
+          fi
+          if [[ ! "$version_name" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid Android version name: $version_name" >&2
+            exit 1
+          fi
+          echo "version_name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "version_code=$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "Resolved Android version: $version_name ($GITHUB_RUN_NUMBER)"
 
       - name: Verify Android signing secrets
         env:
@@ -75,9 +98,11 @@ jobs:
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          HOYA_VERSION_CODE: ${{ steps.android-version.outputs.version_code }}
+          HOYA_VERSION_NAME: ${{ steps.android-version.outputs.version_name }}
         run: |
           cd android
-          ./gradlew --no-daemon assembleRelease bundleRelease \
+          ./gradlew --no-daemon :app:verifyHoyaReleaseVersion assembleRelease bundleRelease \
             -Pandroid.injected.signing.store.file="$RUNNER_TEMP/hoya-release.keystore" \
             -Pandroid.injected.signing.store.password="$STORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
