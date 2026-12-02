@@ -8,6 +8,7 @@ on:
       - "src/**"
       - "scripts/**"
       - "public/**"
+      - "android/**"
       - "package.json"
       - "package-lock.json"
       - "capacitor.config.json"
@@ -40,8 +41,6 @@ jobs:
         run: npm run test:supabase
       - name: Build web app
         run: npm run build
-      - name: Add Android platform
-        run: npx cap add android
       - name: Sync Android app
         run: npx cap sync android
       - name: Setup Java 21
