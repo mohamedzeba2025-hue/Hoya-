@@ -42,7 +42,7 @@ jobs:
           else
             version_name="${REQUESTED_VERSION_NAME:-0.1.0-dev.${GITHUB_RUN_NUMBER}}"
           fi
-          if [[ ! "$version_name" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+          if [[ ! "$version_name" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
             echo "Invalid Android version name: $version_name" >&2
             exit 1
           fi
