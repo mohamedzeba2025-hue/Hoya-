@@ -48,6 +48,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Verify Android release version override
+        env:
+          HOYA_VERSION_CODE: "2"
+          HOYA_VERSION_NAME: "1.0.1"
+        run: cd android && ./gradlew --no-daemon :app:verifyHoyaReleaseVersion
       - name: Build debug APK
         run: cd android && ./gradlew assembleDebug
       - name: Upload APK artifact
