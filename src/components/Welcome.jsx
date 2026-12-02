@@ -239,11 +239,9 @@ function Welcome({ onStart }) {
         </button>
       </form>
       <footer className="welcome-footer">
-        {cleanName && <>
-          <span className="welcome-footer-line" />
-          <span className="welcome-initials">MZ</span>
-          <span className="welcome-footer-line" />
-        </>}
+        <span className="welcome-footer-line" />
+        <span className="welcome-initials">MZ</span>
+        <span className="welcome-footer-line" />
       </footer>
     </div>
   );
