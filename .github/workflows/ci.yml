@@ -14,7 +14,7 @@ on:
       - ".github/workflows/**"
 
   push:
-    branches: [main, redesign-maquettes]
+    branches: [main]
     paths:
       - "src/**"
       - "public/**"
