@@ -95,6 +95,17 @@ const cappedExerciseXP = awardExerciseXP({
 });
 assert.equal(cappedExerciseXP.xp, Number.MAX_SAFE_INTEGER);
 
+const oversizedExerciseReward = awardExerciseXP({
+  awardedExercises: {},
+  xp: 0,
+  language: "it",
+  score: Number.MAX_SAFE_INTEGER,
+  questionCount: Number.MAX_SAFE_INTEGER,
+  pointsPerCorrect: Number.MAX_SAFE_INTEGER,
+});
+assert.equal(oversizedExerciseReward.points, Number.MAX_SAFE_INTEGER);
+assert.equal(oversizedExerciseReward.xp, Number.MAX_SAFE_INTEGER);
+
 const negativeScore = awardExerciseXP({
   awardedExercises: {},
   xp: 10,
