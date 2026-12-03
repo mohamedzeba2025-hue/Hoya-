@@ -1,5 +1,11 @@
-const CACHE_NAME = "hoya-shell-v2";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/hoya-icon.svg"];
+const CACHE_NAME = "hoya-shell-v3";
+const APP_SHELL = [
+  "/",
+  "/manifest.webmanifest",
+  "/hoya-192.png?v=3",
+  "/hoya-512.png?v=3",
+  "/hoya-favicon.png?v=3"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil(
