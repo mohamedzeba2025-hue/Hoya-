@@ -40,7 +40,7 @@ export function awardExerciseXP({
   const total = nonNegativeInteger(questionCount, 5) || 5;
   const correct = Math.min(total, nonNegativeInteger(score));
   const rewardPerAnswer = nonNegativeInteger(pointsPerCorrect, 10);
-  const points = correct * rewardPerAnswer;
+  const points = Math.min(Number.MAX_SAFE_INTEGER, correct * rewardPerAnswer);
 
   return {
     awardedExercises: { ...awarded, [language]: true },
