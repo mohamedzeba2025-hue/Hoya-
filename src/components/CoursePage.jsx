@@ -113,7 +113,7 @@ export default function CoursePage({
         <button
           className={'hx-lcard' + (isDone(l) ? ' done' : '')}
           key={l.day}
-          onClick={() => { onSelectDay(l.day); setView('lesson'); }}
+          onClick={() => { setAnswerChecked(false); onSelectDay(l.day); setView('lesson'); }}
         >
           <span className={'hx-day hx-c' + (i % 6)}>J{String(l.day).padStart(2, '0')}<BookOpen /></span>
           <span className="hx-lbody">
