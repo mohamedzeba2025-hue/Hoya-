@@ -8,6 +8,7 @@ export default function CoursePage({
   onSelectLanguage, onSelectDay, onPickOption, onSubmitLesson, onBack,
 }) {
   const [view, setView] = useState('list');
+  const [answerChecked, setAnswerChecked] = useState(false);
   const isDone = l => !!done[selected + '-' + l.day];
   const finished = courseLessons.filter(isDone).length;
   const percent = courseLessons.length ? Math.round((finished / courseLessons.length) * 100) : 0;
@@ -47,22 +48,35 @@ export default function CoursePage({
           <p>{d.quiz.q}</p>
           {d.quiz.options.map((opt, i) => (
             <button
-              className={'option ' + (dayValidated && i === d.quiz.correct ? 'right' : dayValidated && dayAnswer === i ? 'wrong' : '')}
+              className={'option ' + (answerChecked && i === d.quiz.correct ? 'right' : answerChecked && dayAnswer === i ? 'wrong' : '')}
               key={i}
-              onClick={() => onPickOption(i)}
+              onClick={() => { setAnswerChecked(false); onPickOption(i); }}
             >
               {opt}
               {dayValidated && i === d.quiz.correct && <CheckCircle2 />}
             </button>
           ))}
-          {dayValidated && (
+          {answerChecked && (
             <p className={'feedback ' + (dayAnswer === d.quiz.correct ? 'right' : '')}>
               {dayAnswer === d.quiz.correct ? 'Bonne réponse ! ' : 'Réponse : ' + d.quiz.options[d.quiz.correct] + '. '}
               {d.quiz.explanation}
             </p>
           )}
-          <button className="gold full" disabled={dayAnswer === null} onClick={() => onSubmitLesson(d)}>
-            {!dayValidated ? 'Choisis une réponse' : dayAnswer === d.quiz.correct ? 'Terminer la leçon' : 'Réessayer'}
+          <button
+            className="gold full"
+            disabled={dayAnswer === null}
+            onClick={() => {
+              if (!answerChecked) {
+                setAnswerChecked(true);
+              } else if (dayAnswer === d.quiz.correct) {
+                onSubmitLesson(d);
+                setAnswerChecked(false);
+              } else {
+                setAnswerChecked(false);
+              }
+            }}
+          >
+            {!answerChecked ? 'Vérifier ma réponse' : dayAnswer === d.quiz.correct ? 'Terminer la leçon' : 'Réessayer'}
           </button>
           {isDone(d) && <div className="complete"><CheckCircle2 /> Leçon validée !</div>}
         </div>
