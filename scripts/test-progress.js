@@ -30,6 +30,23 @@ const nextLesson = awardLessonXP({
 assert.equal(nextLesson.awarded, true);
 assert.equal(nextLesson.xp, 160);
 
+// XP arithmetic must stay exact and bounded at JavaScript's safe-integer limit.
+const cappedLesson = awardLessonXP({
+  completedLessons: {},
+  xp: Number.MAX_SAFE_INTEGER - 5,
+  lessonKey: "en-1",
+  points: 20,
+});
+assert.equal(cappedLesson.xp, Number.MAX_SAFE_INTEGER);
+assert.equal(cappedLesson.points, 20);
+
+const oversizedXP = awardLessonXP({
+  completedLessons: {},
+  xp: Number.MAX_SAFE_INTEGER + 1000,
+  lessonKey: "it-1",
+});
+assert.equal(oversizedXP.xp, Number.MAX_SAFE_INTEGER);
+
 assert.equal(isValidLessonKey("en-1"), true);
 assert.equal(isValidLessonKey("en-90"), true);
 assert.equal(isValidLessonKey("es-110"), true);
@@ -69,6 +86,25 @@ const cappedExercise = awardExerciseXP({
 });
 assert.equal(cappedExercise.points, 50);
 assert.equal(cappedExercise.xp, 50);
+
+const cappedExerciseXP = awardExerciseXP({
+  awardedExercises: {},
+  xp: Number.MAX_SAFE_INTEGER - 10,
+  language: "es",
+  score: 5,
+});
+assert.equal(cappedExerciseXP.xp, Number.MAX_SAFE_INTEGER);
+
+const oversizedExerciseReward = awardExerciseXP({
+  awardedExercises: {},
+  xp: 0,
+  language: "it",
+  score: Number.MAX_SAFE_INTEGER,
+  questionCount: Number.MAX_SAFE_INTEGER,
+  pointsPerCorrect: Number.MAX_SAFE_INTEGER,
+});
+assert.equal(oversizedExerciseReward.points, Number.MAX_SAFE_INTEGER);
+assert.equal(oversizedExerciseReward.xp, Number.MAX_SAFE_INTEGER);
 
 const negativeScore = awardExerciseXP({
   awardedExercises: {},

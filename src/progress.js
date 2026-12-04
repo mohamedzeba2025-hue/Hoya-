@@ -4,7 +4,7 @@ import { isValidLessonKey } from "./course-rules.js";
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const nonNegativeInteger = (value, fallback = 0) => {
   const number = Number(value);
-  return Number.isFinite(number) ? Math.max(0, Math.trunc(number)) : fallback;
+  return Number.isFinite(number) ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.trunc(number))) : fallback;
 };
 
 export function awardLessonXP({ completedLessons, xp, lessonKey, points = 20 }) {
@@ -17,7 +17,7 @@ export function awardLessonXP({ completedLessons, xp, lessonKey, points = 20 }) 
   const reward = nonNegativeInteger(points, 20);
   return {
     completedLessons: { ...completed, [lessonKey]: true },
-    xp: currentXP + reward,
+    xp: Math.min(Number.MAX_SAFE_INTEGER, currentXP + reward),
     points: reward,
     awarded: true,
   };
@@ -40,11 +40,11 @@ export function awardExerciseXP({
   const total = nonNegativeInteger(questionCount, 5) || 5;
   const correct = Math.min(total, nonNegativeInteger(score));
   const rewardPerAnswer = nonNegativeInteger(pointsPerCorrect, 10);
-  const points = correct * rewardPerAnswer;
+  const points = Math.min(Number.MAX_SAFE_INTEGER, correct * rewardPerAnswer);
 
   return {
     awardedExercises: { ...awarded, [language]: true },
-    xp: currentXP + points,
+    xp: Math.min(Number.MAX_SAFE_INTEGER, currentXP + points),
     points,
     awarded: true,
   };
