@@ -1,10 +1,10 @@
-const CACHE_NAME = "hoya-shell-v5";
+const CACHE_NAME = "hoya-shell-v6";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
-  "/hoya-192.png?v=3",
-  "/hoya-512.png?v=3",
-  "/hoya-favicon.png?v=3"
+  "/hoya-192.png?v=4",
+  "/hoya-512.png?v=4",
+  "/hoya-favicon.png?v=4"
 ];
 
 self.addEventListener("install", event => {
