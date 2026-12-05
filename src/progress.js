@@ -60,3 +60,30 @@ export function recordActivityDay(activityDays, dayKey) {
 
   return [...normalizedDays, dayKey].sort().slice(-365);
 }
+
+export function awardPracticeXP({ dailyAwards, xp, language, points, dayKey, dailyLimit = 50 }) {
+  const ledger = isRecord(dailyAwards) ? dailyAwards : {};
+  const currentXP = nonNegativeInteger(xp);
+  if (!["en", "es", "it"].includes(language) || !isValidDateKey(dayKey)) {
+    return { dailyAwards: ledger, xp: currentXP, points: 0, awarded: false };
+  }
+
+  const limit = nonNegativeInteger(dailyLimit);
+  const requested = nonNegativeInteger(points);
+  const day = isRecord(ledger[dayKey]) ? ledger[dayKey] : {};
+  const used = nonNegativeInteger(day[language]);
+  const granted = Math.min(requested, Math.max(0, limit - used));
+  if (granted === 0) {
+    return { dailyAwards: ledger, xp: currentXP, points: 0, awarded: false };
+  }
+
+  return {
+    dailyAwards: {
+      ...ledger,
+      [dayKey]: { ...day, [language]: used + granted },
+    },
+    xp: Math.min(Number.MAX_SAFE_INTEGER, currentXP + granted),
+    points: granted,
+    awarded: true,
+  };
+}
