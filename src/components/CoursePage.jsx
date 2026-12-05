@@ -53,7 +53,7 @@ export default function CoursePage({
               onClick={() => { setAnswerChecked(false); onPickOption(i); }}
             >
               {opt}
-              {dayValidated && i === d.quiz.correct && <CheckCircle2 />}
+              {answerChecked && i === d.quiz.correct && <CheckCircle2 />}
             </button>
           ))}
           {answerChecked && (
