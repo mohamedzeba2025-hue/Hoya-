@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { isValidDateKey } from "../src/date.js";
-import { awardExerciseXP, awardLessonXP, recordActivityDay } from "../src/progress.js";
+import { awardExerciseXP, awardLessonXP, awardPracticeXP, recordActivityDay } from "../src/progress.js";
 import { isValidLessonKey } from "../src/course-rules.js";
 
 const firstLesson = awardLessonXP({
@@ -156,5 +156,40 @@ const nextActivity = recordActivityDay(previous365Days, "2026-11-26");
 assert.equal(nextActivity.length, 365);
 assert.equal(nextActivity.at(-1), "2026-11-26");
 assert.equal(nextActivity.includes(previous365Days[0]), false);
+
+
+const firstPracticeReward = awardPracticeXP({
+  dailyAwards: {}, xp: 100, language: "en", points: 24, dayKey: "2026-12-05",
+});
+assert.equal(firstPracticeReward.awarded, true);
+assert.equal(firstPracticeReward.points, 24);
+assert.equal(firstPracticeReward.xp, 124);
+const repeatedPracticeReward = awardPracticeXP({
+  dailyAwards: firstPracticeReward.dailyAwards, xp: firstPracticeReward.xp,
+  language: "en", points: 40, dayKey: "2026-12-05",
+});
+assert.equal(repeatedPracticeReward.points, 26);
+assert.equal(repeatedPracticeReward.xp, 150);
+const cappedPracticeReward = awardPracticeXP({
+  dailyAwards: repeatedPracticeReward.dailyAwards, xp: 150,
+  language: "en", points: 20, dayKey: "2026-12-05",
+});
+assert.equal(cappedPracticeReward.awarded, false);
+assert.equal(cappedPracticeReward.xp, 150);
+const otherLanguageReward = awardPracticeXP({
+  dailyAwards: cappedPracticeReward.dailyAwards, xp: 150,
+  language: "es", points: 20, dayKey: "2026-12-05",
+});
+assert.equal(otherLanguageReward.points, 20);
+const nextDayReward = awardPracticeXP({
+  dailyAwards: otherLanguageReward.dailyAwards, xp: 170,
+  language: "en", points: 20, dayKey: "2026-12-06",
+});
+assert.equal(nextDayReward.points, 20);
+const invalidPracticeReward = awardPracticeXP({
+  dailyAwards: {}, xp: 100, language: "fr", points: 30, dayKey: "2026-12-05",
+});
+assert.equal(invalidPracticeReward.awarded, false);
+assert.equal(invalidPracticeReward.xp, 100);
 
 console.log("Progress tests passed: XP idempotency, score bounds, strict calendar dates and 365-day activity history.");
