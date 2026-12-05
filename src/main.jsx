@@ -14,7 +14,7 @@ import{spanishLessons}from'./spanish-course.js';
 import{englishLessons}from'./english-course.js';
 import{italianLessons}from'./italian-course.js';
 import{exercises}from'./exercises.js';
-import{awardLessonXP,awardExerciseXP,recordActivityDay}from'./progress.js';
+import{awardLessonXP,awardExerciseXP,awardPracticeXP,recordActivityDay}from'./progress.js';
 import{readStored,readStoredXP,readStoredCourseSelection,writeStored,removeStored}from'./storage.js';
 
 const languages=[{id:'en',name:'Anglais',flag:'🇬🇧',tag:'From Zero to Conversation'},{id:'es',name:'Espagnol',flag:'🇪🇸',tag:'Español en 110 días'},{id:'it',name:'Italien',flag:'🇮🇹',tag:'Da zero alla conversazione'}];
@@ -40,7 +40,7 @@ function App(){const[userName,setUserName]=useState(()=>readStored('hoya_user_na
   const course=languages.find(l=>l.id===selected),lesson=lessons[selected],courseLessons=courseData[selected],level=Math.floor(xp/500)+1,xpInLevel=xp%500,levelName=level===1?'Débutant':level===2?'Intermédiaire':level===3?'Avancé':'Expert';
   const open=(p)=>{setPage(p);if(p==='exercise'){const saved=exerciseProgress[selected]||{questionIndex:0,score:0,answer:null,validated:false,finished:false};setQuestionIndex(saved.questionIndex||0);setScore(saved.score||0);setAnswer(saved.answer??null);setValidated(!!saved.validated);setFinished(!!saved.finished)}else{setAnswer(null);setValidated(false)}};
   const selectLanguage=id=>{setSelectedDay(current=>selected===id?current:1);setSelected(id);setDayAnswer(null);setDayValidated(false)};
-  const awardPractice=n=>{if(n>0)setXp(prev=>prev+n);markActiveDay()};
+  const awardPractice=n=>{const reward=awardPracticeXP({dailyAwards:readStored('hoya_practice_xp_daily',{}),xp,language:selected,points:n,dayKey:todayKey()});if(reward.awarded){setXp(reward.xp);persist('hoya_practice_xp_daily',reward.dailyAwards)}markActiveDay()};
   const selectLanguagePractice=id=>{selectLanguage(id);const saved=exerciseProgress[id]||{questionIndex:0,score:0,answer:null,validated:false,finished:false};setQuestionIndex(saved.questionIndex||0);setScore(saved.score||0);setAnswer(saved.answer??null);setValidated(!!saved.validated);setFinished(!!saved.finished)};
   const openLanguage=id=>{selectLanguage(id);open('course')};
   const pickDayOption=i=>{if(!dayValidated){setDayAnswer(i);setDayValidated(true)}};
@@ -49,7 +49,7 @@ function App(){const[userName,setUserName]=useState(()=>readStored('hoya_user_na
   const nextQuestion=()=>{if(questionIndex===4){setFinished(true);const reward=awardExerciseXP({awardedExercises:exerciseXpAwarded,xp,language:selected,score});if(reward.awarded){setXp(reward.xp);setExerciseXpAwarded(reward.awardedExercises)}markActiveDay()}else{setQuestionIndex(questionIndex+1);setAnswer(null);setValidated(false)}};
   const restartExercise=()=>{setQuestionIndex(0);setScore(0);setAnswer(null);setValidated(false);setFinished(false)};
   const saveName=()=>{const n=userName.trim()||'Apprenant Hoya';persist('hoya_user_name',n);setUserName(n);setProfilePanel('')};
-  const resetProgress=()=>{if(window.confirm('Réinitialiser la progression, les XP et les séries sur cet appareil ? Cette action est irréversible.')){if(!removeStored(['hoya_xp','hoya_done','hoya_exercise_progress','hoya_exercise_xp_awarded','hoya_activity_days','hoya_words_en','hoya_words_es','hoya_words_it','hoya_voice_rate']))setStorageWarning(true);setXp(0);setDone({});setExerciseProgress({});setExerciseXpAwarded({});setActivityDays([]);setProfilePanel('')}};
+  const resetProgress=()=>{if(window.confirm('Réinitialiser la progression, les XP et les séries sur cet appareil ? Cette action est irréversible.')){if(!removeStored(['hoya_xp','hoya_done','hoya_exercise_progress','hoya_exercise_xp_awarded','hoya_practice_xp_daily','hoya_activity_days','hoya_words_en','hoya_words_es','hoya_words_it','hoya_voice_rate']))setStorageWarning(true);setXp(0);setDone({});setExerciseProgress({});setExerciseXpAwarded({});setActivityDays([]);setProfilePanel('')}};
   const doneCount=Object.values(done).filter(Boolean).length;
   const unlockedBadges=[doneCount>=1,calculateStreak(activityDays)>=7,doneCount>=10,calculateStreak(activityDays)>=30].filter(Boolean).length;
   return showWelcome?<Welcome onStart={name=>{persist('hoya_user_name',name);setUserName(name);setShowWelcome(false)}}/>:<div className="app"><header><div className="logo"><img src="/hoya-192.png?v=3" alt="Hoya" /><div><b>Hoya</b><small>APPRENDS UN JOUR À LA FOIS</small></div></div><button className="settings" onClick={()=>open('profile')}><Settings/></button></header>{storageWarning&&<div className="storage-warning" role="status" aria-live="polite" style={{margin:'10px 16px 0',padding:'11px 12px',border:'1px solid #e6c46a',borderRadius:11,background:'#fff7df',color:'#70551b',fontSize:12,lineHeight:1.45}}>La sauvegarde locale est indisponible. Ta progression peut ne pas être conservée après fermeture de l'application.</div>}
