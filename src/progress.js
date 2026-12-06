@@ -68,18 +68,26 @@ export function awardPracticeXP({ dailyAwards, xp, language, points, dayKey, dai
     return { dailyAwards: ledger, xp: currentXP, points: 0, awarded: false };
   }
 
+  // Keep the local reward ledger bounded so long-term daily practice cannot
+  // grow one localStorage value forever. Date keys are ISO calendar dates.
+  const boundedLedger = Object.fromEntries(
+    Object.entries(ledger)
+      .filter(([key, value]) => isValidDateKey(key) && isRecord(value))
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-365)
+  );
   const limit = nonNegativeInteger(dailyLimit);
   const requested = nonNegativeInteger(points);
-  const day = isRecord(ledger[dayKey]) ? ledger[dayKey] : {};
+  const day = isRecord(boundedLedger[dayKey]) ? boundedLedger[dayKey] : {};
   const used = nonNegativeInteger(day[language]);
   const granted = Math.min(requested, Math.max(0, limit - used));
   if (granted === 0) {
-    return { dailyAwards: ledger, xp: currentXP, points: 0, awarded: false };
+    return { dailyAwards: boundedLedger, xp: currentXP, points: 0, awarded: false };
   }
 
   return {
     dailyAwards: {
-      ...ledger,
+      ...boundedLedger,
       [dayKey]: { ...day, [language]: used + granted },
     },
     xp: Math.min(Number.MAX_SAFE_INTEGER, currentXP + granted),
