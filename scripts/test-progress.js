@@ -192,4 +192,26 @@ const invalidPracticeReward = awardPracticeXP({
 assert.equal(invalidPracticeReward.awarded, false);
 assert.equal(invalidPracticeReward.xp, 100);
 
-console.log("Progress tests passed: XP idempotency, score bounds, strict calendar dates and 365-day activity history.");
+// The practice reward ledger must stay bounded after years of daily use.
+const longPracticeHistory = Object.fromEntries(
+  Array.from({ length: 400 }, (_, index) => {
+    const date = new Date(Date.UTC(2025, 0, 1 + index)).toISOString().slice(0, 10);
+    return [date, { en: 10, es: 0, it: 0 }];
+  })
+);
+longPracticeHistory["not-a-date"] = { en: 50 };
+longPracticeHistory["2026-02-30"] = { en: 50 };
+const boundedPracticeHistory = awardPracticeXP({
+  dailyAwards: longPracticeHistory,
+  xp: 100,
+  language: "en",
+  points: 5,
+  dayKey: "2026-02-04",
+});
+assert.equal(Object.keys(boundedPracticeHistory.dailyAwards).length, 365);
+assert.equal(boundedPracticeHistory.dailyAwards["not-a-date"], undefined);
+assert.equal(boundedPracticeHistory.dailyAwards["2026-02-30"], undefined);
+assert.equal(boundedPracticeHistory.dailyAwards["2026-02-04"].en, 5);
+assert.equal(boundedPracticeHistory.xp, 105);
+
+console.log("Progress tests passed: XP idempotency, score bounds, strict calendar dates and bounded 365-day histories.");
