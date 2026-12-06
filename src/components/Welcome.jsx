@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 
-const css = \`
+const css = `
   .wl-screen {
     --wl-navy: #091a3f;
     --wl-paper: #fafbfd;
@@ -104,7 +104,7 @@ const css = \`
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26px);
     mask-image: linear-gradient(to bottom, transparent 0, #000 26px);
   }
-\`;
+`;
 
 export default function Welcome({ onStart }) {
   const [name, setName] = useState("");
