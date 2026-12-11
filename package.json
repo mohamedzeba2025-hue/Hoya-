@@ -15,16 +15,17 @@
     "test:supabase": "node scripts/test-supabase.js"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.0",
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@supabase/supabase-js": "2.119.2",
     "lucide-react": "0.468.0",
     "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "@capacitor/core": "8.6.3",
-    "@capacitor/android": "8.6.3",
-    "@supabase/supabase-js": "2.119.2"
+    "react-dom": "18.3.1"
   },
   "devDependencies": {
-    "vite": "6.4.6",
-    "@capacitor/cli": "8.6.3"
+    "@capacitor/cli": "8.6.3",
+    "vite": "6.4.6"
   },
   "engines": {
     "node": ">=22.0.0"
