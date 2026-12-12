@@ -94,6 +94,26 @@ const css = `
   }
   .wl-go:active { transform: scale(.98); }
   .wl-go svg { width: 22px; height: 22px; }
+  .wl-download {
+    margin-top: 12px;
+    min-width: 220px;
+    min-height: 50px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1.5px solid #0c5cfd;
+    border-radius: 999px;
+    background: #fff;
+    color: #0c5cfd;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  .wl-download svg { width: 20px; height: 20px; }
+  .wl-download-note { margin: 7px 0 0; font-size: 11px; color: #71819a; }
   .wl-foot {
     margin-top: -2px;
     line-height: 0;
@@ -158,6 +178,14 @@ export default function Welcome({ onStart }) {
             </svg>
           </button>
         </form>
+        <a className="wl-download" href="https://github.com/mohamedzeba2025-hue/Hoya-/releases/latest/download/app-release.apk" aria-label="Télécharger l'application Hoya pour Android">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m7 10 5 5 5-5M12 15V3" />
+          </svg>
+          Télécharger Hoya APK
+        </a>
+        <p className="wl-download-note">Application Android · Téléchargement officiel</p>
       </main>
 
       <footer className="wl-foot">
