@@ -1,4 +1,4 @@
-const CACHE_NAME = "hoya-shell-v7";
+const CACHE_NAME = "hoya-shell-v9";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
