@@ -25,6 +25,16 @@ export default function HomePage({ userName, xp, level, levelName, done, streak,
         <p>Chaque petit effort te rapproche de tes grands objectifs.</p>
       </div>
 
+      <a
+        href="https://github.com/mohamedzeba2025-hue/Hoya-/releases/latest/download/app-release.apk"
+        className="hx-download-app"
+        style={{display:'flex',alignItems:'center',justifyContent:'center',gap:10,width:'100%',margin:'0 0 18px',padding:'14px 18px',borderRadius:14,background:'linear-gradient(100deg,#0c8cff,#13bdf0)',color:'#fff',fontWeight:800,fontSize:14,textDecoration:'none',boxShadow:'0 8px 20px #087cdd44'}}
+        aria-label="Télécharger la dernière version de Hoya pour Android"
+      >
+        <span aria-hidden="true" style={{fontSize:19}}>⬇</span>
+        Télécharger Hoya APK
+      </a>
+
       <div className="hx-card hx-progress">
         <ProgressRing percent={percent} />
         <div className="hx-progress-body">
