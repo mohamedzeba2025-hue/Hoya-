@@ -59,7 +59,6 @@ jobs:
       - name: Build web app
         run: npm run build
 
-
       - name: Sync Android app
         run: npx cap sync android
 
@@ -72,16 +71,13 @@ jobs:
 
       - name: Build signed Release APK and AAB
         env:
-          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/hoya-release.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
-          ./gradlew --no-daemon assembleRelease bundleRelease \
-            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/hoya-release.keystore" \
-            -Pandroid.injected.signing.store.password="$STORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          ./gradlew --no-daemon assembleRelease bundleRelease
 
       - name: Verify release outputs
         run: |
