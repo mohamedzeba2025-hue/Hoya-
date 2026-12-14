@@ -1,4 +1,5 @@
 import React from 'react';
+import { Capacitor } from '@capacitor/core';
 import { ChevronRight, Target, Trophy, Zap, CalendarDays, BookOpen, Star, Crown, Flame } from 'lucide-react';
 import ProgressRing from './ProgressRing.jsx';
 
@@ -10,6 +11,7 @@ export default function HomePage({ userName, xp, level, levelName, done, streak,
   const finished = languages.reduce((s, l) => s + countDone(done, l.id), 0);
   const percent = total ? Math.round((finished / total) * 100) : 0;
   const name = (userName || '').trim() || 'Hoya';
+  const isNativePlatform = Capacitor.isNativePlatform();
 
   const tiles = [
     { Icon: Target, title: 'Mes objectifs', text: 'Fixe et suis tes objectifs', tone: 'blue', soon: true },
