@@ -136,7 +136,7 @@ export default function Welcome({ onStart }) {
 
   const submit = event => {
     event.preventDefault();
-    const clean = name.replace(/\\s+/g, " ").trim();
+    const clean = name.replace(/\s+/g, " ").trim();
     if (!clean) {
       setError(true);
       if (inputRef.current) inputRef.current.focus();
