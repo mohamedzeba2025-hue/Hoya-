@@ -83,13 +83,15 @@ jobs:
         run: |
           test -s android/app/build/outputs/apk/release/app-release.apk
           test -s android/app/build/outputs/bundle/release/app-release.aab
+          cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/Hoya.apk
+          test -s android/app/build/outputs/apk/release/Hoya.apk
 
       - name: Upload signed publication files
         uses: actions/upload-artifact@v7
         with:
           name: Hoya-Release
           path: |
-            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/apk/release/Hoya.apk
             android/app/build/outputs/bundle/release/app-release.aab
           retention-days: 30
 
@@ -99,7 +101,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
-            android/app/build/outputs/apk/release/app-release.apk \
+            android/app/build/outputs/apk/release/Hoya.apk \
             android/app/build/outputs/bundle/release/app-release.aab \
             --title "Hoya ${GITHUB_REF_NAME}" \
             --notes "Signed Android release. APK for direct installation; AAB for Google Play submission."
